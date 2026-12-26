@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071126">
+  <meta name="description" content="2027 · 新年星河。用烟花、愿望和回忆，迎接崭新的一年。">
+  <title>2027 · 新年星河 — 与星河一起迎接新年</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow glow-one" aria-hidden="true"></div>
+  <div class="ambient-glow glow-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="2027 新年星河首页">
+      <span class="brand-mark" aria-hidden="true">✧</span>
+      <span><strong>2027</strong><small>新年星河</small></span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <a class="nav-link active" href="#home">首页</a>
+      <a class="nav-link" href="#memories">时光胶囊</a>
+      <a class="nav-link" href="#wishes">许愿星河</a>
+      <a class="nav-link" href="#lab">烟花实验室</a>
+      <a class="nav-link" href="#regions">三地文化</a>
+    </nav>
+    <div class="header-actions">
+      <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">
+        <span class="music-icon" aria-hidden="true">♫</span><span id="music-label">开启音乐</span>
+      </button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A NEW JOURNEY BEGINS <span class="eyebrow-line"></span></p>
+        <p class="hero-kicker">新的一年，愿你与星河同在</p>
+        <h1><span class="year-text">2027</span><span class="title-orbit" aria-hidden="true"></span></h1>
+        <div class="hero-subtitle"><span></span>新年星河<span></span></div>
+        <p class="hero-description">把过去交给星光，把未来写进宇宙。<br>愿每一个认真生活的你，都能抵达心中的远方。</p>
+        <div class="global-clock-grid" aria-label="东京、华盛顿和北京当地时间与跨年倒计时">
+          <article class="global-clock-card" data-city="tokyo">
+            <div class="clock-card-top"><span class="city-flag">🇯🇵</span><span class="city-name">东京 <small>Tokyo</small></span><span class="zone-name">JST · UTC+9</span></div>
+            <time class="city-clock" id="clock-tokyo">--:--:--</time>
+            <div class="city-date" id="date-tokyo">正在同步当地时间</div>
+            <div class="city-countdown-label">迎接 2027 还有</div>
+            <div class="city-countdown" id="city-countdown-tokyo">--天 --:--:--</div>
+            <div class="city-status" id="status-tokyo">等待新年</div>
+          </article>
+          <article class="global-clock-card" data-city="washington">
+            <div class="clock-card-top"><span class="city-flag">🇺🇸</span><span class="city-name">华盛顿 <small>Washington, D.C.</small></span><span class="zone-name">ET · New York</span></div>
+            <time class="city-clock" id="clock-washington">--:--:--</time>
+            <div class="city-date" id="date-washington">正在同步当地时间</div>
+            <div class="city-countdown-label">迎接 2027 还有</div>
+            <div class="city-countdown" id="city-countdown-washington">--天 --:--:--</div>
+            <div class="city-status" id="status-washington">等待新年</div>
+          </article>
+          <article class="global-clock-card" data-city="beijing">
+            <div class="clock-card-top"><span class="city-flag">🇨🇳</span><span class="city-name">北京 <small>Beijing</small></span><span class="zone-name">CST · UTC+8</span></div>
+            <time class="city-clock" id="clock-beijing">--:--:--</time>
+            <div class="city-date" id="date-beijing">正在同步当地时间</div>
+            <div class="city-countdown-label">迎接 2027 还有</div>
+            <div class="city-countdown" id="city-countdown-beijing">--天 --:--:--</div>
+            <div class="city-status" id="status-beijing">等待新年</div>
+          </article>
+        </div>
+      </div>
+
+      <div class="countdown-panel" aria-label="距离下一场全球新年庆典的倒计时">
+        <div class="countdown-caption"><span class="tiny-star">✦</span> 距离下一场新年庆典还有 <span class="tiny-star">✦</span></div>
+        <div class="countdown" id="countdown">
+          <div class="time-unit"><strong id="days">--</strong><span>天</span></div>
+          <i></i>
+          <div class="time-unit"><strong id="hours">--</strong><span>时</span></div>
+          <i></i>
+          <div class="time-unit"><strong id="minutes">--</strong><span>分</span></div>
+          <i></i>
+          <div class="time-unit"><strong id="seconds">--</strong><span>秒</span></div>
+        </div>
+        <p class="countdown-note" id="countdown-note">全球跨年时间线 · 三地分别庆祝</p>
+      </div>
+
+      <section class="region-entry" id="regions" aria-labelledby="region-entry-title">
+        <div class="region-entry-heading">
+          <span class="eyebrow-line"></span>
+          <div><p>EXPLORE THREE NEW YEAR CULTURES</p><h2 id="region-entry-title">选择一座城市，走进它的新年</h2></div>
+          <span class="eyebrow-line"></span>
+        </div>
+        <div class="region-entry-grid">
+          <a class="region-entry-card japan-entry" href="japan.html">
+            <span class="region-entry-icon" aria-hidden="true">⛩</span>
+            <span class="region-entry-copy"><strong>日本 · 东京</strong><small>初诣、除夜之钟与新年料理</small><em>EXPLORE JAPAN ↗</em></span>
+          </a>
+          <a class="region-entry-card usa-entry" href="usa.html">
+            <span class="region-entry-icon" aria-hidden="true">✦</span>
+            <span class="region-entry-copy"><strong>美国 · 华盛顿</strong><small>倒数、烟花与新年愿望</small><em>EXPLORE THE U.S. ↗</em></span>
+          </a>
+          <a class="region-entry-card china-entry" href="china.html">
+            <span class="region-entry-icon" aria-hidden="true">福</span>
+            <span class="region-entry-copy"><strong>中国 · 北京</strong><small>元旦与春节文化的双重时间线</small><em>EXPLORE CHINA ↗</em></span>
+          </a>
+        </div>
+      </section>
+
+      <button class="primary-cta" id="celebrate-btn" type="button"><span class="cta-spark">✺</span> 一起点亮 2027 <span class="cta-arrow">↗</span></button>
+      <div class="hero-hint"><span class="mouse-icon" aria-hidden="true"></span> 点击夜空，点燃一场专属烟花</div>
+
+      <div class="cityscape" aria-hidden="true">
+        <div class="distant-city"></div>
+        <div class="tower tower-one"><b></b></div><div class="tower tower-two"><b></b></div>
+        <div class="ferris"><span></span></div>
+        <div class="waterline"></div>
+        <div class="water-reflection"></div>
+      </div>
+      <div class="lantern lantern-a" aria-hidden="true"></div>
+      <div class="lantern lantern-b" aria-hidden="true"></div>
+      <div class="lantern lantern-c" aria-hidden="true"></div>
+      <div class="hero-bottom-cards">
+        <a class="feature-card" href="#memories"><span class="feature-icon photo-icon">▧</span><span><strong>2026 回忆相册</strong><small>重温过去的美好时光</small></span><b>›</b></a>
+        <a class="feature-card" href="#wishes"><span class="feature-icon lantern-icon">♧</span><span><strong>许下新年愿望</strong><small>让愿望飞向星空</small></span><b>›</b></a>
+        <a class="feature-card" href="#lab"><span class="feature-icon fire-icon">✺</span><span><strong>烟花实验室</strong><small>点亮你的专属烟花</small></span><b>›</b></a>
+      </div>
+    </section>
+
+    <section class="content-section section-shell" id="memories">
+      <div class="section-heading">
+        <p class="eyebrow">A LITTLE TIME CAPSULE</p>
+        <h2>把 2026，珍藏成星光</h2>
+        <p>有些瞬间值得被记住。上传一张照片，写下一段故事，给这一年一个温柔的句号。</p>
+      </div>
+      <div class="memory-layout">
+        <form class="memory-form glass-panel" id="memory-form">
+          <div class="panel-heading"><span class="panel-icon">▧</span><div><h3>收藏一个瞬间</h3><p>内容只保存在当前浏览器</p></div></div>
+          <label class="upload-zone" for="memory-photo">
+            <input id="memory-photo" type="file" accept="image/*">
+            <span class="upload-symbol">＋</span><strong>选择一张照片</strong><small>JPG、PNG 或 WebP，建议小于 8MB</small>
+          </label>
+          <label class="field-label" for="memory-title">给这段回忆起个名字</label>
+          <input class="text-input" id="memory-title" maxlength="36" placeholder="例如：那天的日落" required>
+          <label class="field-label" for="memory-note">写几句话留给未来的自己</label>
+          <textarea class="text-input textarea" id="memory-note" rows="3" maxlength="180" placeholder="这一刻，我想记住……"></textarea>
+          <button class="gold-button full-button" type="submit">收藏这段回忆 <span>✦</span></button>
+          <p class="form-feedback" id="memory-feedback" role="status"></p>
+        </form>
+        <div class="memory-gallery-wrap">
+          <div class="gallery-topline"><div><span class="tiny-star">✦</span> 我的 2026 <span class="memory-count" id="memory-count">0 个瞬间</span></div><button class="text-button" id="clear-memories" type="button">清空相册</button></div>
+          <div class="memory-gallery" id="memory-gallery"><div class="empty-state"><span>✧</span><strong>这里还没有回忆</strong><p>从一张照片开始，收藏属于你的 2026。</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-shell" id="wishes">
+      <div class="section-heading">
+        <p class="eyebrow">MAKE A WISH, SET IT FREE</p>
+        <h2>把愿望，交给整片星河</h2>
+        <p>写下一个愿望，让它化作一盏灯，慢慢升向夜空。愿你心有所向，终有回响。</p>
+      </div>
+      <div class="wish-layout">
+        <form class="wish-form glass-panel" id="wish-form">
+          <div class="panel-heading"><span class="panel-icon">♧</span><div><h3>写下你的新年愿望</h3><p>给自己一点期待，也给未来一点勇气</p></div></div>
+          <label class="field-label" for="wish-input">我的 2027 愿望</label>
+          <textarea class="text-input textarea wish-textarea" id="wish-input" rows="4" maxlength="80" placeholder="希望新的一年……" required></textarea>
+          <div class="wish-form-bottom"><span id="wish-remaining">0 / 80</span><button class="gold-button" type="submit">放飞愿望 <span>↗</span></button></div>
+          <p class="form-feedback" id="wish-feedback" role="status"></p>
+        </form>
+        <div class="wish-sky glass-panel"><div class="wish-sky-heading"><span>✦</span> 已放飞的愿望 <small>只在这台设备上可见</small></div><div class="wish-list" id="wish-list"><div class="wish-empty">第一盏愿望灯，等你点亮。</div></div><div class="wish-sky-foot">愿望不必很大，勇敢开始就好。</div></div>
+      </div>
+    </section>
+
+    <section class="content-section lab-section section-shell" id="lab">
+      <div class="section-heading">
+        <p class="eyebrow">YOUR PERSONAL FIREWORKS</p>
+        <h2>今晚的烟花，由你设计</h2>
+        <p>选择一种风格，点击夜空任意位置。让你的灵感，成为今晚最特别的光。</p>
+      </div>
+      <div class="lab-panel glass-panel">
+        <div class="lab-toolbar">
+          <div class="style-picker" role="group" aria-label="烟花样式">
+            <button class="style-button active" data-style="burst" type="button"><span>✺</span>绚烂</button>
+            <button class="style-button" data-style="ring" type="button"><span>◉</span>星环</button>
+            <button class="style-button" data-style="willow" type="button"><span>✧</span>金柳</button>
+            <button class="style-button" data-style="heart" type="button"><span>♡</span>心形</button>
+          </div>
+          <label class="color-control">烟花颜色 <input type="color" id="firework-color" value="#ffd98a" aria-label="选择烟花颜色"></label>
+        </div>
+        <div class="firework-stage" id="firework-stage" aria-label="点击这里燃放烟花">
+          <div class="stage-stars" aria-hidden="true"></div><p>CLICK ANYWHERE TO LAUNCH</p><strong>让夜空记住这一刻</strong><span class="stage-cross cross-one">✦</span><span class="stage-cross cross-two">✧</span><span class="stage-cross cross-three">✦</span>
+        </div>
+        <div class="lab-bottom"><span><i class="live-dot"></i> 烟花粒子引擎已就绪</span><button class="text-button" id="clear-fireworks" type="button">清空夜空 ↺</button></div>
+      </div>
+    </section>
+
+    <section class="closing-section section-shell">
+      <div class="closing-stars" aria-hidden="true">✦　　　✧　　　　　✦</div>
+      <p class="eyebrow">SEE YOU IN 2027</p>
+      <h2>愿新的一年，<br><em>万事皆有回响。</em></h2>
+      <p>感谢你路过这片星河。愿我们都带着热爱，奔赴下一场山海。</p>
+      <button class="primary-cta closing-cta" id="back-top" type="button">回到星河之初 <span>↑</span></button>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="footer-brand" href="#home">✧ 2027 · 新年星河</a><span>用一点代码，点亮新一年的想象。</span><span>Made with ♥ and JavaScript</span></footer>
+  <div class="celebration-overlay" id="celebration-overlay" aria-hidden="true"><div class="celebration-card"><span class="celebration-spark">✦</span><p class="celebration-city" id="celebration-city">TOKYO</p><h2>新年快乐</h2><p>愿新的旅程，星光相伴。</p><button class="gold-button" id="close-celebration" type="button">继续探索</button></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
